@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css"
+        integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<div id="particles-js"></div>
+<body class="login">
+	<div class="container">
+		<div class="login-container-wrapper clearfix">
+			<div class="logo">
+				<i class="fa fa-sign-in"></i>
+			</div>
+			<div class="welcome"><strong>Welcome,</strong> please login</div>
+
+			<form class="form-horizontal login-form">
+				<div class="form-group relative">
+					<input id="login_username" class="form-control input-lg" type="text" placeholder="Username" >
+					<i class="fa fa-user"></i>
+				</div>
+				<div class="form-group relative password">
+					<input id="login_password" class="form-control input-lg" type="password" placeholder="Password" >
+					<i class="fa fa-lock"></i>
+				</div>
+			  <div class="form-group">
+			    <button type="button" class="btn btn-success btn-lg btn-block" onclick="login()">Login</button>
+			  </div>
+        <div class="checkbox pull-left">
+			    <label><input type="checkbox"> Remember</label>
+			  </div>
+			  <div class="checkbox pull-right">
+			    <label> <a class="forget" href="" title="forget">Forgot your password</a> </label>
+			  </div>
+			</form>
+		</div>
+    
+   
+	</div>
+
+  </body>
+  </html>
+  <script>
+    
+function login() {
+    let username = document.getElementById("login_username").value.trim()
+    let password = document.getElementById('login_password').value.trim()
+    let users = JSON.parse(localStorage.getItem('databaseOctober')) || []
+
+    if (!username || !password ) {
+        alert (`all fields are mandatory`)
+    }
+    else if (password.length < 6 ){
+    alert(`password must be longer than 6 characters`)
+    }
+
+     let founduser = users.find((user) => {
+            return user.username === username && user.password === password
+        })
+        if (founduser) {
+            alert(`Welcome ${founduser.username} , Sign up successful 🎉`)
+            localStorage.setItem('activeuser', JSON.stringify(founduser))
+            location.href = 'dashboard.html'
+
+        
+     }else {
+        alert(`invalid username or password`)
+     }
+    }
+  </script>

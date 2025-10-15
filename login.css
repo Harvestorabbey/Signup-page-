@@ -1,0 +1,153 @@
+/* ======================================
+   LOGIN PAGE STYLES
+   Consistent with Signup & Dashboard
+   Palette:
+   #1B325E - Space Cadet
+   #1FBBB0 - Light Sea Green
+   #FAA91A - Bright Yellow
+   #2991CF - Rich Electric Blue
+======================================*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(to right, #43c6ac, #f8ffae);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ====== MAIN CONTAINER ====== */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+}
+
+.login-container-wrapper {
+  background-image: linear-gradient(to bottom, #00183b, #002452, #00306b, #003d85, #004a9f);
+  padding: 40px 35px 50px;
+  border-radius: 12px;
+  width: 400px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(27, 50, 94, 0.8);
+  position: relative;
+}
+
+.logo {
+  font-size: 48px;
+  color: #1FBBB0;
+  margin-bottom: 15px;
+}
+
+.welcome {
+  font-size: 20px;
+  margin-bottom: 25px;
+  color: #f8ffae;
+  letter-spacing: 0.5px;
+}
+
+/* ====== FORM FIELDS ====== */
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 40px 12px 15px;
+  border-radius: 25px;
+  border: 1.5px solid #1FBBB0;
+  background-color: rgba(248, 255, 174, 0.15);
+  color: #f8ffae;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #f8ffae;
+  background-color: rgba(31,187,176, 0.2);
+  box-shadow: 0 0 5px #f8ffae;
+}
+
+/* ====== ICONS INSIDE INPUT ====== */
+.form-group i {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  color: #1FBBB0;
+  font-size: 18px;
+}
+
+/* ====== BUTTON STYLING ====== */
+.btn {
+  width: 100%;
+  height: 45px;
+  border: none;
+  border-radius: 25px;
+  background-color: rgba(31,187,176, 0.9);
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #2991CF;
+  box-shadow: 0 0 5px #2991CF;
+}
+
+/* ====== CHECKBOX AND LINKS ====== */
+.checkbox {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.checkbox a {
+  color: #1FBBB0;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.checkbox a:hover {
+  color: #2991CF;
+  text-decoration: underline;
+}
+
+/* ====== PARTICLES BACKGROUND (OPTIONAL) ====== */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* ====== RESPONSIVE DESIGN ====== */
+@media (max-width: 480px) {
+  .login-container-wrapper {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .welcome {
+    font-size: 18px;
+  }
+
+  .btn {
+    font-size: 16px;
+  }
+}

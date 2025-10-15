@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div id="container">
+     <h1> Dashboard</h1>
+     <p id="welcome"></p>
+     <button onclick="logout()"> Logout</button>
+</div>
+</body>
+</html>
+<script>
+     let activeuser = JSON.parse(localStorage.getItem('activeuser')) || []
+     if (activeuser) {
+        welcome.innerHTML = `Welcome User: ${activeuser.username} `
+     }
+     
+     function logout(params) {
+        localStorage.removeItem('activeuser');
+      location.href = "login.html";
+     }
+
+</script>
