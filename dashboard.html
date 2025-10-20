@@ -1,28 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <link rel="stylesheet" href="dashboard.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
 </head>
 <body>
-    <div id="container">
-     <h1> Dashboard</h1>
-     <p id="welcome"></p>
-     <button onclick="logout()"> Logout</button>
-</div>
+  <div id="container">
+    <h1>Dashboard</h1>
+    <p id="welcome"></p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="blog-section">
+    <h2>Create Blog Post</h2>
+    <div><input type="text" id="title" placeholder="Enter title" /></div>
+    <div><input type="text" id="description" placeholder="Enter description" /></div>
+    <input type="file" id="picture" accept="image/*" onchange="pickPicture()" />
+    <div><img src="" id="blogImg" alt="" width="120" /></div>
+    <button onclick="postBlog()">Post</button>
+  </div>
+
+  <div id="preview">
+    <h2>All Blog Posts</h2>
+    <table >
+      <thead>
+        <tr>
+          <th>S/N</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Image</th>
+          <th>Likes</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let database = JSON.parse(localStorage.getItem('postDatabase')) || [];
+    let users = JSON.parse(localStorage.getItem('databaseOctober')) || [];
+    let activeUserIndex = localStorage.getItem('activeUser');
+    let activeuser = users[activeUserIndex];
+
+    function checkUserAuth() {
+      if (!activeuser) {
+        alert('Unauthorized access!');
+        location.href = 'login.html';
+      }
+    }
+    checkUserAuth();
+
+    function displayName() {
+      welcome.innerHTML = `Welcome, ${activeuser.username}`;
+    }
+    displayName();
+
+    function logout() {
+      let confirmlogout = window.confirm('Are you sure you want to logout?');
+      if (confirmlogout) {
+        localStorage.removeItem('activeUser');
+        location.href = 'login.html';
+      }
+    }
+
+    function pickPicture() {
+      let file = document.getElementById('picture').files[0];
+      if (!file) {
+        alert('Please attach a file');
+        return;
+      }
+
+      if (file.size / 1024 > 400) {
+        alert('File too large. Must be less than 400KB');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.addEventListener('load', (e) => {
+        blogImg.src = e.target.result;
+      });
+    }
+
+    function postBlog() {
+      let title = document.getElementById('title').value.trim();
+      let description = document.getElementById('description').value.trim();
+      let imageSrc = document.getElementById('blogImg').src;
+
+      if (!title || !description || !imageSrc) {
+        alert('All fields are mandatory!');
+        return;
+      }
+
+      if (database.find(post => post.title.toLowerCase() === title.toLowerCase())) {
+        alert('Title already exists!');
+        return;
+      }
+
+      let postObj = {
+        title,
+        description,
+        file: imageSrc,
+        username: activeuser.username,
+        likes: 0,
+        
+      };
+
+      database.push(postObj);
+      localStorage.setItem('postDatabase', JSON.stringify(database));
+      alert('Post added successfully!');
+      displayPost();
+      clearFields();
+    }
+
+    function displayPost() {
+      let tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+      database.forEach((obj, i) => {
+        let liked = obj.likedBy && obj.likedBy.includes(activeuser.username);
+        let btnText = liked ? 'Unlike' : 'Like';
+        let btnClass = liked ? 'like-btn liked' : 'like-btn';
+        tbody.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${obj.title}</td>
+            <td>${obj.description}</td>
+            <td><img src="${obj.file}" width="60"></td>
+            <td>
+              <button class="${btnClass}" onclick="toggleLike(${i})">${btnText}</button>
+              <span id="likeCount-${i}" class="likes-count">${obj.likes || 0} Likes</span>
+            </td>
+          </tr>`;
+      });
+    }
+    displayPost();
+
+    function toggleLike(index) {
+      if (!database[index].likes) database[index].likes = 0;
+      if (!database[index].likedBy) database[index].likedBy = [];
+
+      let username = activeuser.username;
+      let liked = database[index].likedBy.includes(username);
+
+      if (liked) {
+        database[index].likes--;
+        database[index].likedBy = database[index].likedBy.filter(u => u !== username);
+      } else {
+        database[index].likes++;
+        database[index].likedBy.push(username);
+      }
+
+      localStorage.setItem('postDatabase', JSON.stringify(database));
+      displayPost();
+    }
+
+    function clearFields() {
+      document.getElementById('title').value = '';
+      document.getElementById('description').value = '';
+      document.getElementById('picture').value = '';
+      document.getElementById('blogImg').src = '';
+    }
+  </script>
 </body>
 </html>
-<script>
-     let activeuser = JSON.parse(localStorage.getItem('activeuser')) || []
-     if (activeuser) {
-        welcome.innerHTML = `Welcome User: ${activeuser.username} `
-     }
-     
-     function logout(params) {
-        localStorage.removeItem('activeuser');
-      location.href = "login.html";
-     }
-
-</script>

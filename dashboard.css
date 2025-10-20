@@ -1,88 +1,192 @@
-/* ======================================
-   DASHBOARD PAGE STYLES
-   Consistent with Login & Signup
-   Palette:
-   #1B325E - Space Cadet
-   #1FBBB0 - Light Sea Green
-   #FAA91A - Bright Yellow
-   #2991CF - Rich Electric Blue
-======================================*/
+/* Consistent Styling with Signup & Login Pages */
+:root {
+  --primary-bg: linear-gradient(135deg, #00183b, #2991cf, #1fbbb0);
+  --accent: #1fbbb0;
+  --light: #ffffff;
+  --text-light: #f5f5f5;
+  --input-bg: rgba(255, 255, 255, 0.15);
+  --border-color: rgba(255, 255, 255, 0.2);
+}
 
-* {
+/* Global Styles */
+body {
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--primary-bg);
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--text-light);
 }
 
-html, body {
-  height: 100%;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
-  background: linear-gradient(to right, #43c6ac, #f8ffae);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* ====== MAIN CONTAINER ====== */
+/* Dashboard Header */
 #container {
-  background-image: linear-gradient(to bottom, #00183b, #002452, #00306b, #003d85, #004a9f);
-  border-radius: 15px;
-  padding: 50px 60px;
-  width: 420px;
-  text-align: center;
-  box-shadow: 0 0 25px rgba(27, 50, 94, 0.8);
-  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 25px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(6px);
 }
 
-h1 {
-  font-size: 30px;
-  margin-bottom: 20px;
-  color: #f8ffae;
-  text-shadow: 1px 2px rgba(255, 255, 255, 0.15);
+#container h1 {
+  font-size: 26px;
+  margin: 0;
+  color: var(--light);
 }
 
 #welcome {
-  font-size: 18px;
-  color: #1FBBB0;
-  margin-bottom: 30px;
-  letter-spacing: 0.5px;
+  font-size: 16px;
+  font-weight: 500;
 }
 
-/* ====== BUTTON ====== */
-button {
-  background-color: rgba(31, 187, 176, 0.9);
+#container button {
+  background-color: var(--accent);
   border: none;
-  border-radius: 25px;
-  padding: 12px 40px;
-  font-size: 17px;
+  color: white;
   font-weight: bold;
-  color: #fff;
+  padding: 10px 25px;
+  border-radius: 25px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-button:hover {
-  background-color: #2991CF;
-  box-shadow: 0 0 5px #2991CF;
+#container button:hover {
+  background-color: #27a59f;
+  transform: scale(1.05);
 }
 
-/* ====== RESPONSIVE ====== */
-@media (max-width: 480px) {
-  #container {
-    width: 90%;
-    padding: 35px 25px;
-  }
+/* Create Blog Section */
+.blog-section {
+  width: 90%;
+  max-width: 500px;
+  margin: 50px auto;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
 
-  h1 {
-    font-size: 25px;
-  }
+.blog-section h2 {
+  text-align: center;
+  color: var(--light);
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+  padding-bottom: 5px;
+}
 
-  #welcome {
-    font-size: 16px;
-  }
+.blog-section input[type="text"],
+.blog-section input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--light);
+  font-size: 15px;
+}
 
-  button {
-    font-size: 15px;
-    padding: 10px 30px;
-  }
+.blog-section input::placeholder {
+  color: #ccc;
+}
+
+.blog-section button {
+  width: 100%;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.blog-section button:hover {
+  background-color: #27a59f;
+  transform: scale(1.03);
+}
+
+.blog-section img {
+  display: block;
+  margin: 10px auto;
+  max-height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Preview Section */
+#preview {
+  width: 90%;
+  max-width: 900px;
+  margin: 60px auto;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+}
+
+#preview h2 {
+  text-align: center;
+  color: var(--light);
+  margin-bottom: 20px;
+}
+
+/* Blog Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--light);
+  font-size: 15px;
+}
+
+thead {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+td img {
+  border-radius: 8px;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.like-btn {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.like-btn:hover {
+  background-color: #0056b3;
+}
+
+.likes-count {
+  margin-left: 8px;
+  color: #333;
+  font-weight: bold;
+}
+
+.like-btn.liked {
+  background-color: #e0245e;
 }
